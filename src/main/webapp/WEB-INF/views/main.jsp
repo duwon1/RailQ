@@ -7,8 +7,6 @@
 <title>Insert title here</title>
 </head>
 <body>
-	<form action="/member/test">
-		<input type="submit" value="전송">
-	</form>
+	<h2>main이다</h2>
 </body>
 </html>
