@@ -63,6 +63,20 @@ public class BoardDao {
         }
         return list;
     }
-        
+
+	public void deleteBoard(int num) {
+		String sql = "DELETE FROM board WHERE num = ?";
+
+		try {
+			conn = DBConn.getConnection();
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, num);
+			pstmt.executeUpdate();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		} finally {
+			DBConn.close(pstmt, conn);
+		}
+	}
 
 }

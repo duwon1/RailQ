@@ -27,7 +27,7 @@ public class AdminService {
 	}
 
 	public void deleteBoard(int num) {
-		mDao.deleteBoard(num);
+		bDao.deleteBoard(num);
 		
 	}
 
