@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import api.ApiHolidayInformation;
 import dto.CityDto;
 import dto.MemberDto;
 import dto.RailDto;
@@ -124,6 +125,18 @@ public class ReservationController extends HttpServlet {
         	request.setAttribute("time", time);
 
         	request.getRequestDispatcher("/views/reservation/reservation.jsp").forward(request, response);
+
+        } else if (command.equals("/reservation/holiday")) {
+            int year, month;
+            try {
+                year = Integer.parseInt(request.getParameter("year"));
+                month = Integer.parseInt(request.getParameter("month"));
+            } catch (NumberFormatException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "year, month 는 숫자여야 합니다.");
+                return;
+            }
+            response.setContentType("text/xml; charset=UTF-8");
+            response.getWriter().write(ApiHolidayInformation.getHoliday(year, month));
 
         } else if (command.equals("/reservation/region")) {
             response.setContentType("application/json");

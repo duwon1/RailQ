@@ -2,8 +2,6 @@ package dto;
 
 public class ReservationDto {
 	
-	public final static String SERVICEKEY = "DATA_GO_KR_KEY_REMOVED";
-	
 	private int num;
     private int mnum;
     private String trainId;
@@ -74,9 +72,6 @@ public class ReservationDto {
 	}
 	public void setCreatedAt(java.sql.Date createdAt) {
 		this.createdAt = createdAt;
-	}
-	public static String getServicekey() {
-		return SERVICEKEY;
 	}
     
     

@@ -12,12 +12,12 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import dto.RailDto;
-import dto.ReservationDto;
+import utill.Env;
 
 public class ApiRailInformation {
     public static List<RailDto> getApiRailInformation(String startStation, String lastStation, String day, String train) throws Exception {
         StringBuilder urlBuilder = new StringBuilder("http://apis.data.go.kr/1613000/TrainInfoService/getStrtpntAlocFndTrainInfo");
-        urlBuilder.append("?" + URLEncoder.encode("serviceKey", "UTF-8") + "=" + ReservationDto.SERVICEKEY);
+        urlBuilder.append("?" + URLEncoder.encode("serviceKey", "UTF-8") + "=" + Env.get("DATA_GO_KR_KEY"));
         urlBuilder.append("&" + URLEncoder.encode("pageNo", "UTF-8") + "=" + URLEncoder.encode("1", "UTF-8"));
         urlBuilder.append("&" + URLEncoder.encode("numOfRows", "UTF-8") + "=" + URLEncoder.encode("999", "UTF-8"));
         urlBuilder.append("&" + URLEncoder.encode("_type", "UTF-8") + "=" + URLEncoder.encode("json", "UTF-8"));

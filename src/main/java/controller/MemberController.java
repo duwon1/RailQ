@@ -25,6 +25,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import service.MemberService;
+import utill.Env;
 
 @WebServlet({"", "/member/*"})
 public class MemberController extends HttpServlet {
@@ -61,7 +62,7 @@ public class MemberController extends HttpServlet {
 
         } else if (command.equals("/member/kakaostart")) {
         	String kakaoUrl = "https://kauth.kakao.com/oauth/authorize?"
-                    + "client_id=KAKAO_KEY_REMOVED"
+                    + "client_id=" + Env.get("KAKAO_REST_KEY")
                     + "&redirect_uri=http://localhost:8080/member/kakaologin"
                     + "&response_type=code"
                     + "&prompt=login";
@@ -75,7 +76,7 @@ public class MemberController extends HttpServlet {
     		String endpoint = "https://kauth.kakao.com/oauth/token";
     		URL url = new URL(endpoint); // import java.net.URL;
     		String bodyData = "grant_type=authorization_code&";
-    		bodyData += "client_id=KAKAO_KEY_REMOVED";
+    		bodyData += "client_id=" + Env.get("KAKAO_REST_KEY");
     		bodyData += "&redirect_uri=http://localhost:8080/member/kakaologin&";
     		bodyData += "code=" + code;
     		// Stream 연결 및 토큰 수신
@@ -166,7 +167,7 @@ public class MemberController extends HttpServlet {
 
             String kakaoId = mDto.getId();        // 카카오 고유 ID (String 또는 long)
             int memberNum = mDto.getNum();        // 회원 고유 번호
-            String adminKey = "KAKAO_KEY_REMOVED";
+            String adminKey = Env.get("KAKAO_ADMIN_KEY");
 
             try {
                 URL url = new URL("https://kapi.kakao.com/v1/user/unlink");

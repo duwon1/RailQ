@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const timeFromServer = document.getElementById("gettime").value;
 
     function holidayAPI(year, month) {
-        const url = `http://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?serviceKey=DATA_GO_KR_KEY_REMOVED&solYear=${year}&solMonth=${String(month).padStart(2, '0')}`;
+        const url = `/reservation/holiday?year=${year}&month=${month}`;
         fetch(url)
             .then(res => res.text())
             .then(str => {
