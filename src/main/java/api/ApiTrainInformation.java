@@ -10,7 +10,7 @@ import utill.Env;
 
 public class ApiTrainInformation {
 	public void getTrainInformation() throws Exception {
-		 	StringBuilder urlBuilder = new StringBuilder("http://apis.data.go.kr/1613000/TrainInfoService/getVhcleKndList"); /*URL*/
+		 	StringBuilder urlBuilder = new StringBuilder("http://apis.data.go.kr/1613000/TrainInfo/GetVhcleKndList"); /*URL*/
 	        urlBuilder.append("?" + URLEncoder.encode("serviceKey","UTF-8") + "=" + Env.get("DATA_GO_KR_KEY")); /*Service Key*/
 	        urlBuilder.append("&" + URLEncoder.encode("_type","UTF-8") + "=" + URLEncoder.encode("xml", "UTF-8")); /*데이터 타입(xml, json)*/
 	        URL url = new URL(urlBuilder.toString());
